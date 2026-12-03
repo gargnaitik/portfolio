@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Naitik Garg</title>
 <meta name="description" content="Naitik Garg — ML and full-stack engineer, B.Tech IT at IIITM Gwalior.">
+<meta name="theme-color" content="#EEF1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1020" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naitik Garg — ML and full-stack engineer">
+<meta property="og:description" content="Retrieval systems, ML pipelines and the full-stack products around them. B.Tech IT at IIITM Gwalior.">
+<meta property="og:url" content="https://portfolio-rouge-sigma-77.vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B45D4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='white'%3Eng%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -41,6 +49,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
 .label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .mono{font-family:var(--mono)}
+code{font:.88em var(--mono);background:var(--sunk);padding:1px 5px;border-radius:4px}
 
 /* nav */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
@@ -51,8 +60,31 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .mark span{color:var(--accent)}
 nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}
 nav ul a{text-decoration:none;color:var(--muted)}
-nav ul a:hover{color:var(--fg)}
-@media (max-width:640px){nav ul{display:none}}
+nav ul a:hover,nav ul a[aria-current]{color:var(--fg)}
+nav ul{margin-left:auto}
+.theme{width:34px;height:34px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center;font-size:15px}
+.theme:hover{border-color:var(--accent)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--fg);color:var(--bg);padding:8px 12px;border-radius:6px}
+.skip:focus{left:16px}
+/* mobile: keep nav, let it scroll sideways instead of hiding it */
+@media (max-width:640px){
+  nav .wrap{flex-wrap:wrap;row-gap:10px;padding-block:10px}
+  nav ul{order:3;flex:0 0 100%;margin-left:0;overflow-x:auto;scrollbar-width:none;gap:18px;white-space:nowrap;padding-bottom:2px}
+  nav ul::-webkit-scrollbar{display:none}
+}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:68ch}
+.links .muted{font:500 13px var(--mono);color:var(--muted)}
+/* open source */
+.oss{display:grid;grid-template-columns:200px 1fr;gap:32px}
+.oss>*{min-width:0}
+.oss .big{font:800 64px/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.prs{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.prs li{border-bottom:1px solid var(--line)}
+.prs a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:12px 0;text-decoration:none}
+.prs a:hover .t{color:var(--accent)}
+.prs .r{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+@media (max-width:820px){.oss{grid-template-columns:1fr;gap:16px}.oss .big{font-size:48px}}
+@media (max-width:520px){.prs a{grid-template-columns:1fr;gap:2px}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;padding-block:72px 56px;align-items:start}
@@ -66,7 +98,7 @@ nav ul a:hover{color:var(--fg)}
   text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;transition:transform .15s,border-color .15s}
 .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
+.facts{display:grid;grid-template-columns:repeat(2,max-content);gap:22px 48px;margin-top:40px}
 .facts div{display:grid;gap:4px}
 .facts b{font:600 26px/1 var(--display);font-variant-numeric:tabular-nums}
 
@@ -174,15 +206,18 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to projects</a>
 <nav aria-label="Primary"><div class="wrap">
   <a class="mark" href="#top">naitik<span>.</span>garg</a>
   <ul>
     <li><a href="#work">Work</a></li>
+    <li><a href="#open-source">Open source</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#achievements">Achievements</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
 </div></nav>
 
 <main class="wrap" id="top">
@@ -200,6 +235,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
         <div><b>0.979</b><span class="label">ML Challenge F0.5</span></div>
         <div><b>98.76</b><span class="label">JEE Main %ile</span></div>
         <div><b>400+</b><span class="label">LeetCode solved</span></div>
+        <div><b>8</b><span class="label">Merged OpenMRS PRs</span></div>
       </div>
     </div>
 
@@ -213,8 +249,9 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
       <div class="chips" aria-label="Example questions">
         <button class="chip" type="button">RAG pipeline</button>
         <button class="chip" type="button">payments security</button>
+        <button class="chip" type="button">multi-agent</button>
+        <button class="chip" type="button">open source</button>
         <button class="chip" type="button">leadership</button>
-        <button class="chip" type="button">databases</button>
       </div>
       <ol class="results" id="results" aria-live="polite"></ol>
     </div>
@@ -227,7 +264,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
       <article class="proj" id="p-docsense">
         <aside>
           <span class="idx">RAG · Full-stack</span>
-          <div class="links"><a href="https://github.com/gargnaitik" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/gargnaitik" target="_blank" rel="noopener">Live demo ↗</a></div>
+          <div class="links"><a href="https://github.com/gargnaitik/DocSense-AI" target="_blank" rel="noopener">GitHub ↗</a><a href="https://doc-sense-ai-three.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/gargnaitik/DocSense-Companion" target="_blank" rel="noopener">Extension ↗</a></div>
         </aside>
         <div>
           <h3>DocSense AI</h3>
@@ -247,7 +284,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
       <article class="proj" id="p-ml">
         <aside>
           <span class="idx">ML · Team of 3</span>
-          <div class="links"><a href="https://github.com/gargnaitik" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="links"><span class="muted">Private repo · code on request</span></div>
         </aside>
         <div>
           <h3>ML Challenge 2026: Business Entity Resolution</h3>
@@ -270,7 +307,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
       <article class="proj" id="p-kanakam">
         <aside>
           <span class="idx">E-commerce · Full-stack</span>
-          <div class="links"><a href="https://github.com/gargnaitik" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="links"><a href="https://github.com/gargnaitik/jewellery-ecommerce" target="_blank" rel="noopener">GitHub ↗</a><a href="https://kanakam-fine-jewellery.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></div>
         </aside>
         <div>
           <h3>Kanakam</h3>
@@ -284,6 +321,46 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
           <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Razorpay</span><span>Cloudinary</span><span>Jest</span></div>
         </div>
       </article>
+
+      <article class="proj" id="p-tripmate">
+        <aside>
+          <span class="idx">Multi-agent · GenAI</span>
+          <div class="links"><a href="https://github.com/gargnaitik/tripmate-ai" target="_blank" rel="noopener">GitHub ↗</a><a href="https://tripmate-ai-ui.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></div>
+        </aside>
+        <div>
+          <h3>TripMate AI</h3>
+          <p class="sub">A multi-agent travel planner with guardrails and human approval.</p>
+          <ul class="pts">
+            <li>A LangGraph supervisor coordinates five agents (flight, hotel, weather, budget, itinerary). They reach live data only through three MCP servers I wrote (weather, flights, stays).</li>
+            <li>No plan is final until a person approves, edits or rejects it. Postgres checkpoints after every step, so paused plans survive a server restart.</li>
+            <li>Guardrails: PII redaction, prompt-injection checks (regex, Llama Prompt Guard 2, an LLM scope check), and an output check that every price in the plan came from a tool.</li>
+            <li>On a 15-case eval set, task success went from 42% to 67% and attacks defended from 1/3 to 3/3. Backed by 58 tests and GitHub Actions CI; deployed on Render.</li>
+          </ul>
+          <div class="pipe" aria-label="Agent graph">
+            <span>guard_input</span><i>→</i><span>supervisor</span><i>→</i><span>flight · hotel · weather</span><i>→</i><span>budget</span><i>→</i><span>itinerary</span><i>→</i><span>guard_output</span><i>→</i><span>human approval</span>
+          </div>
+          <div class="tags"><span>LangGraph</span><span>MCP</span><span>FastAPI</span><span>Streamlit</span><span>PostgreSQL</span><span>LangSmith</span><span>Docker</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="open-source">
+    <div class="sec-head"><span class="label">§ Open source</span><h2>Fixes shipped to OpenMRS</h2></div>
+    <div class="oss">
+      <div>
+        <div class="big">8</div>
+        <p class="label" style="margin-top:8px;line-height:1.4">merged PRs · 5 more in review</p>
+        <p class="note">Fixes to the OpenMRS patient chart and patient management frontends.</p>
+      </div>
+      <ul class="prs">
+        <li><a href="https://github.com/openmrs/openmrs-esm-patient-chart/pull/3891" target="_blank" rel="noopener"><span class="t">Show all of a patient's allergies instead of only the first 10</span><span class="r">patient-chart #3891</span></a></li>
+        <li><a href="https://github.com/openmrs/openmrs-esm-patient-chart/pull/3901" target="_blank" rel="noopener"><span class="t">Show every drug order in the medications lists and drug search</span><span class="r">patient-chart #3901</span></a></li>
+        <li><a href="https://github.com/openmrs/openmrs-esm-patient-chart/pull/3906" target="_blank" rel="noopener"><span class="t">Show the recorded immunization expiration date in every timezone</span><span class="r">patient-chart #3906</span></a></li>
+        <li><a href="https://github.com/openmrs/openmrs-esm-patient-chart/pull/3900" target="_blank" rel="noopener"><span class="t">Show notes for every vitals entry and refresh them after saving</span><span class="r">patient-chart #3900</span></a></li>
+        <li><a href="https://github.com/openmrs/openmrs-esm-patient-management/pull/2885" target="_blank" rel="noopener"><span class="t">Show all patient lists in the Add patient to list modal</span><span class="r">patient-management #2885</span></a></li>
+        <li><a href="https://github.com/pulls?q=is%3Apr+author%3Agargnaitik+org%3Aopenmrs" target="_blank" rel="noopener"><span class="t">See all 13 pull requests</span><span class="r">github ↗</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -355,6 +432,10 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
 <script>
 (function(){
   const corpus = [
+    {src:"Projects § TripMate AI", href:"#p-tripmate", t:"Multi-agent travel planner: a LangGraph supervisor coordinates five agents (flight, hotel, weather, budget, itinerary) that reach live data only through three self-written MCP servers."},
+    {src:"Projects § TripMate AI", href:"#p-tripmate", t:"Guardrails: PII redaction, injection regex, Llama Prompt Guard 2, LLM scope check, and an output price-provenance check. Attacks defended rose from 1/3 to 3/3; task success from 42% to 67%."},
+    {src:"Projects § TripMate AI", href:"#p-tripmate", t:"Human-in-the-loop approval with LangGraph interrupt; Postgres checkpoints after every step so paused plans survive a restart. 58 tests, CI with gitleaks, deployed on Render."},
+    {src:"Open source § OpenMRS", href:"#open-source", t:"Open source: 8 merged pull requests to OpenMRS, fixing allergies, medications, immunization, vitals and patient list bugs in the patient chart and patient management frontends."},
     {src:"Projects § ML Challenge 2026", href:"#p-ml", t:"Raised leaderboard macro F0.5 from 0.661 (exact-match baseline) to 0.979 with a LoRA fine-tuned bge-reranker-v2-m3 cross-encoder that rescores uncertain matches (validation 0.9843)."},
     {src:"Projects § ML Challenge 2026", href:"#p-ml", t:"Matched noisy business records across 3 sources with no shared IDs using text normalization, TF-IDF blocking and ~70 pair features scored by LightGBM."},
     {src:"Projects § ML Challenge 2026", href:"#p-ml", t:"Added embedding-based candidate search, leak-free validation, a per-country re-run tool for the France fix, and a reproducible submission package."},
@@ -372,7 +453,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
   const tok = s => s.toLowerCase().match(/[a-z0-9.+#-]+/g)?.filter(w=>!stop.has(w)&&w.length>1) || [];
   const stem = w => w.replace(/(ing|ed|es|s)$/,"");
   const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const syn = {improve:["raised","leaderboard"],score:["f0.5","leaderboard"],leadership:["secretary","coordinator"],security:["hmac-sha256","auth","jwt"],database:["postgresql","mongodb","redis"],rag:["retrieval","pgvector","citation"]};
+  const syn = {improve:["raised","leaderboard"],score:["f0.5","leaderboard"],leadership:["secretary","coordinator"],security:["hmac-sha256","auth","jwt"],database:["postgresql","mongodb","redis"],rag:["retrieval","pgvector","citation"],agent:["langgraph","supervisor","mcp"],guardrail:["injection","provenance","pii"],source:["openmrs","merged"],open:["openmrs"]};
   const out = document.getElementById("results"), hits = document.getElementById("hits"), q = document.getElementById("q");
 
   function search(query){
@@ -400,6 +481,13 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
     const v=b.dataset.copy, done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)};
     try{ navigator.clipboard.writeText(v).then(done,()=>sel(b)); }catch(e){ sel(b); }
   }));
+  const root=document.documentElement, tb=document.getElementById("theme");
+  const saved=localStorage.getItem("theme"); if(saved) root.dataset.theme=saved;
+  tb.addEventListener("click",()=>{
+    const dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark"; localStorage.setItem("theme", root.dataset.theme);
+  });
+
   function sel(b){ const el=b.parentElement.querySelector(".v"); const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selected"; }
 })();
 </script>

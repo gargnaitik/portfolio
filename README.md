@@ -10,8 +10,5 @@ Open `index.html` in any browser.
 - **Netlify / Vercel:** drag and drop this folder onto the dashboard.
 
 ## Before publishing
-Replace the placeholder links in `index.html` (search for `github.com/gargnaitik` and `linkedin.com/search`):
-- DocSense AI GitHub repo and Live Demo URL
-- ML Challenge 2026 GitHub repo
-- Kanakam GitHub repo
-- LinkedIn profile URL
+One placeholder remains: the LinkedIn link in the Contact section (search for `linkedin.com/search`).
+Replace it with your profile URL (`linkedin.com/in/...`).
